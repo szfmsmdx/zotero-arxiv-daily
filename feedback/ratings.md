@@ -1,6 +1,6 @@
 # Paper feedback and ranking seeds
 
-Scores 1–5 are explicit preference ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
+Scores 1–5 are explicit ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
 
 | 论文名 | arXiv 页面链接 | 打分 | TLDR（核心贡献） |
 | --- | --- | ---: | --- |
@@ -148,3 +148,8 @@ Scores 1–5 are explicit preference ratings. A blank score means the paper was 
 | Norn: Context-Length-Aware Optimization of Weight and KV Cache Placement for Offloaded LLM Inference | https://arxiv.org/abs/2611.32295 |  | 本文提出了一种名为 Norn 的上下文长度感知方法，通过离线预计算多个优化了子层计算分配与权重及 KV 缓存放置的执行计划及其切换点，并在解码过程中动态切换这些计划以重叠计算与数据传输，同时针对预填充阶段采用自动选择块大小的算子主导分块预填充技术，从而在不预先知道输出长度的情况下显著降低了端到端延迟。 |
 | LoomKV: Lossless KV Cache Compression from GPU Memory to SSD for LLM Serving | https://arxiv.org/abs/2611.32954 |  | 本文提出了**LoomKV**，这是一种在不修改现有引擎的情况下，利用经过校准的每头两级 3 位编码将 BF16 KV 压缩至原始大小的 0.71 倍、FP8 KV 压缩至 0.85-0.87 倍，并通过**TileStream**实现并行 GPU 解压以支持外部缓存层级（tier 模式）和**FragPack**融合解压与解码注意力以支持 GPU 池（pool 模式）的无损 KV 缓存压缩方案。 |
 | FlashQLA: Efficient Context Parallelism for Gated DeltaNet | https://arxiv.org/abs/2611.32039 | 5 | 本文提出了 FlashQLA 框架，通过结合衰减感知预处理、自适应上下文并行度（Auto CP）、双层级上下文并行（Dual CP）以及针对上下文并行的内核协同设计，显著降低了边界状态预处理开销并扩展了序列级并行性，从而在单 GPU 上实现了相对于 Flash Linear Attention (FLA) 的 $1.7\times$ 至 $3.1\times$ 前向加速以及高达 $4.4\times$ 的后向加速，并在八 GPU 配置下实现了高达 $4.8\times$ 的前向加速和 $4.4\times$ 的联合前后向加速。 |
+| ZenMargin: Margin-Refined Two-Limb FP4 Attention for Long-Context Language Models | https://arxiv.org/abs/2611.39144 |  | 本文提出 ZenMargin，一种在 4 位精度下无需 FP16 备份即可解决长上下文语言模型检索失败问题的双肢 NVFP4 注意力机制，通过因果中心化平滑键值并在线门控优化窄余量块，在保持与 BF16 同等准确度的同时，将 KV 缓存内存减少 44% 并将单卡 RTX 5090 上的推理吞吐量提升 2.1-2.9 倍。 |
+| AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding | https://arxiv.org/abs/2611.38572 |  | 本文提出了 AdaTree，这是一个用于 LLM 服务系统的插件组件，它通过分析请求速率和请求特征这两个关键服务条件，利用决策树预测不同树配置下的模型执行时间和接受长度，从而动态选择能够最大化推测解码效率的树结构配置。 |
+| JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference | https://arxiv.org/abs/2611.38629 |  | JS$^2$ 提出了一种瓶颈感知的 LLM 服务系统，通过结合基于剩余步骤调度的代理级调度与基于负载自适应的推测解码切换，利用独立的 CUDA Graph 实现外部可控的迭代级路径选择，从而在减少排队延迟的同时降低推测解码被禁用时的开销。 |
+| TesseraKV: KV Paging via Co-retrieval | https://arxiv.org/abs/2611.38220 |  | TesseraKV 提出了一种基于联合检索（co-retrieval）的 KV 分页机制，该机制利用键值注意力 logits 的共变特性来统一指导页面构建与页面评分，并进一步结合预填充查询与下游指令查询来估计解码查询下的几何结构，从而在保持 KV 缓存的同时显著降低内存带宽成本并提升生成质量。 |
+| Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs | https://arxiv.org/abs/2611.38968 |  | 本文首次提出了针对混合线性注意力大语言模型中 KV 缓存与循环状态内存的联合后训练量化研究，揭示了两者在量化成本上的显著不对称性（4-bit KV 成本极低而 4-bit 状态成本高昂），并证明了在误差反馈机制下，4-bit KV 配合 6-bit 或 8-bit 状态的方案可分别以 32% 或 40% 的存储开销实现近乎无损的推理性能。 |
