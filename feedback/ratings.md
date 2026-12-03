@@ -1,6 +1,6 @@
 # Paper feedback and ranking seeds
 
-Scores 1–5 are explicit preference ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
+Scores 1–5 are explicit ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
 
 | 论文名 | arXiv 页面链接 | 打分 | TLDR（核心贡献） |
 | --- | --- | ---: | --- |
@@ -158,3 +158,8 @@ Scores 1–5 are explicit preference ratings. A blank score means the paper was 
 | CAR-KV: Conditional Visual KV Incremental Delivery for Disaggregated Edge VLM Serving | https://arxiv.org/abs/2612.01105 |  | 本文提出了 CAR-KV 框架，通过引入基于条件注意力重构（CAR）的动态视觉 KV 条目选择机制和跨轮次任务条件 KV 复用（TCR）策略，实现了无需训练即可在带宽受限的边缘 VLM 服务中高效进行增量 KV 缓存交付。 |
 | How Do RNNs and Transformers Divide Labor in Hybrid Language Models? | https://arxiv.org/abs/2612.01267 |  | 本文提出 **HybridGDN-FLA**，通过联合 **双侧 Ruiz 平衡** 与 **单次通过 Flash 线性注意力（FLA）** 更新，将 **RNN 状态存储** 从 $48.0\,\mathrm{MiB}$ 压缩至 $12.4\,\mathrm{MiB}$，同时在五个领域上保持与未压缩 **Qwen3.5-4B** 和 **9B** 模型 **98.78%** 和 **98.80%** 的宏观 Top-1 下一词准确率。 |
 | AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k | https://arxiv.org/abs/2612.01233 |  | 本文提出了 Attention Express (**AttnEx**)，该方法通过按层分配注意力覆盖度来动态调整稀疏注意力索引器的头数，并将键评分与精确 top-$k$ 选择融合为单一 FP8 内核，从而在不使用 GPU 显存存储完整分数矩阵的同时，在保持模型质量相当的前提下显著提升了长上下文推理中的首 token 时间（TTFT）并优化了 GPU 内存利用率。 |
+| Lightning Context Parallel | https://arxiv.org/abs/2612.04363 |  | 本文提出了**Lightning Context Parallel (LCP)**，将通信操作融合进单一的**FlashAttention-4**内核中，从而消除了独立的全集操作和数据布局复制，使得所有计算单元在 2、4 和 8 块 NVIDIA B200 GPU 上实现了**1.12x 至 1.39x**的几何平均加速比，并将 vLLM-Omni、SGLang 和 FastFrames 中的前向传播延迟降低了**4% 至 28%**。 |
+| LinearSpec: Drafting from the Target's Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models | https://arxiv.org/abs/2612.02985 |  | 本文提出了**LinearSpec**，这是一种无需构建自身键值对（KV）缓存或前缀计算即可在混合视觉 - 语言模型（Hybrid VLM）中利用目标模型的内存（包括 Gated DeltaNet 层的固定状态和少量全注意力层的 KV 缓存）进行长上下文投机解码的 drafter。 |
+| SMART-Sharding: Scaling Per-tensor Sharding Search in LLM Training with Symbolic Dynamic Programming | https://arxiv.org/abs/2612.02689 |  | 本文提出了 **SMART-Sharding**，这是一个利用符号动态规划使大规模每张量分片搜索变得可行的自动化框架，它通过编译局部屋顶线公式为可重用的符号成本表，并在不枚举完整方案的情况下执行内存感知的动态规划，从而在 32,768 芯片 TPU 集群上搜索 $2.1 \times 10^{34}$ 个候选方案仅需中位数 92 秒，并在五个前沿 MoE 模型上实现了相对于最佳传统策略 1.22-1.78 倍的每层加速比。 |
+| MAB-Sparse: Accelerating MLLM Prefill via Modality-Aware Balanced N:M Activation Sparsity | https://arxiv.org/abs/2612.03406 |  | 本文提出了 MAB-Sparse 框架，通过结合模态特定的激活统计与权重敏感性进行通道重排序（MCR）以平衡不同模态重要通道的局部保留预算，并利用头感知分组（HBG）在共享维度上构建分层跨头组，同时配合融合 CUDA 打包内核实现动态 Top-$N$ 选择与稀疏 GEMM 执行，从而在保留模型性能的同时将 MLLM 预填充阶段的计算成本降低了 $1.62\times$。 |
+| PACER: Accelerating Mixture-of-Experts LLM Inference on High Bandwidth Flash Memory via Resource-Aware Expert Prefetching and Caching | https://arxiv.org/abs/2612.02987 |  | 本文提出 PACER 框架，通过结合资源感知的软件专家缓存替换策略与硬件级读写节流及寿命控制引擎，实现从高带宽闪存（HBF）到高带宽内存（HBM）的高效专家预取与缓存，从而在不占用额外 HBM 带宽和容量的前提下，最大化解码吞吐量并延长闪存寿命。 |
