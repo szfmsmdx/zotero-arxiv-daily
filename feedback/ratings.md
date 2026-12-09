@@ -1,6 +1,6 @@
 # Paper feedback and ranking seeds
 
-Scores 1–5 are explicit preference ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
+Scores 1–5 are explicit ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
 
 | 论文名 | arXiv 页面链接 | 打分 | TLDR（核心贡献） |
 | --- | --- | ---: | --- |
@@ -168,3 +168,8 @@ Scores 1–5 are explicit preference ratings. A blank score means the paper was 
 | Dovetail: Enabling FP4 KV Cache for Efficient LLM Serving on FP8-Capable GPUs | https://arxiv.org/abs/2612.04377 | 5 | Dovetail 提出了一种 representation--kernel--runtime 协同设计方案，通过在 FP8 张量核上直接执行 FP4 KV 缓存以消除反量化开销，实现了比 FlashAttention-3 更高的 FP8 注意力执行效率。 |
 | LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs | https://arxiv.org/abs/2612.05572 |  | 本文提出了名为 LOON 的训练自由推理系统，该系统通过 StepPack、RoundKV 和 TileCheck 三个组件，在移动 NPU 上实现了高效的自推测解码，能够在不牺牲准确性的情况下将解码吞吐量提升 1.31 至 3.94 倍，并降低每请求的估算能耗。 |
 | Not Every Token Deserves Softmax | https://arxiv.org/abs/2612.06276 | 5 | 本文提出了**Attention Routing Kernels (Ark)**架构，该架构通过为每个 token 在每一层和 KV 组中动态选择指数核或线性核，实现了在**约 90% 和 25--53% 减少内存**的同时，在 4 亿至 20 亿参数模型上与 Transformer 及混合注意力模型保持竞争力。 |
+| MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving | https://arxiv.org/abs/2612.09588 |  | MFlashKV 提出了一种将 LLM 模型与存储基础设施协同设计的方案，通过训练 2 层前瞻索引器将 KV 选择时间转化为模型设计选择并消除预测修正，结合 learned index 压缩、共享页对齐 KV 表示以及 GPU 驱动的去 CPU 化异步跨节点传输，实现了在将 KV 缓存卸载到 SSD 的同时保持 HBM 级吞吐量和模型精度，相比最先进的 Janus 系统输出吞吐量提升 $1.5\text{--}1.8\times$ 并将每个输出 token 的延迟降低了 48-52%。 |
+| Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models | https://arxiv.org/abs/2612.10463 |  | 本文提出了名为 Sillage 的服务框架，该框架通过冻结感知异步块解码引擎将整个去噪步骤（包括提交决策）保留在设备上的单个 CUDA-graph 中以消除主机侧批次重建和重复计算，并通过专家并行超大核融合调度、计算与合并操作来移除 MoE 的全量归约并平衡专家负载，从而在 8 块 H100 上实现比 SGLang 快 1.9-4.2 倍（16B 模型）和 1.9-2.5 倍（100B 模型）的离线推理加速，并在 Poisson 到达的在线服务中维持 2.2-7.8 倍于 SGLang 的饱和请求率。 |
+| Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill | https://arxiv.org/abs/2612.11674 |  | 本文提出了 **Sieve**，这是一种稀疏注意力算子，能够在 GPU 上针对每个请求自适应地选择是将 FP8 KV 缓存转换为 BF16 以仅转换索引器选中的条目（即并集）还是转换整个上下文，从而在代理 LLM 预填充阶段的追加步骤中将性能提升 **1.43 倍**。 |
+| GALA: Global Amortized Latent Attention for KV Cache Compression | https://arxiv.org/abs/2612.10105 |  | GALA 提出了一种将首个全注意力访问编码为共享全局基向量、并将后续所有访问压缩为基于 FP8 量化条件的紧凑残差块的方法，从而在不重新量化的情况下将完整注意力 FP8 KV 缓存负载削减至每令牌 2.25 KiB，同时在保持 99.1% 基准准确率和 84.38% BFCL v3 工具调用恢复率的同时实现了 6.0 倍以上的 KV 缓存压缩。 |
+| Throughput optimal batching of tokens for LLM Inference | https://arxiv.org/abs/2612.08824 |  | 本文提出了一种基于测量的分析框架，通过构建线性规划来预测 LLM 推理中预填充与解码的最优拆分比例，从而指导批组成感知的调度策略以最大化系统吞吐量并减少资源浪费。 |
