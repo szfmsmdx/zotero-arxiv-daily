@@ -1,6 +1,6 @@
 # Paper feedback and ranking seeds
 
-Scores 1–5 are explicit preference ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
+Scores 1–5 are explicit ratings. A blank score means the paper was mailed but not rated; blank-score rows are not positive seeds and contribute only a very small negative signal.
 
 | 论文名 | arXiv 页面链接 | 打分 | TLDR（核心贡献） |
 | --- | --- | ---: | --- |
@@ -178,3 +178,8 @@ Scores 1–5 are explicit preference ratings. A blank score means the paper was 
 | HiDraft: Long Context Speculative Decoding with Hierarchical Drafter KV | https://arxiv.org/abs/2612.14420 |  | HiDraft 提出了一种无需训练且无损的方法，通过利用目标模型的注意力选择机制将远端上下文动态加载至滑动窗口 drafter 中，从而在保持与滑动窗口相同的 GPU 内存占用和推理延迟的同时，恢复了长上下文下的接受长度并实现了最高 2.6 倍的解码速度提升。 |
 | Rhapsody: Efficient LLM Decoding at Scale via GPU-CSD Orchestration | https://arxiv.org/abs/2612.14422 |  | 本文提出了**Rhapsody**，这是一个通过 GPU-CSD 编排系统来在 GPU 上执行计算密集型操作（Lightning Indexer）并在 CSD 上执行存储密集型操作（Sparse Flash Attention）的高效 LLM 解码框架，从而在百万 token 上下文和近万亿参数模型规模下，分别实现了比 GPU 独占和 CSD 独占基线高出 5.8 倍和 23 倍的解码吞吐量。 |
 | DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training | https://arxiv.org/abs/2612.15224 |  | 本文提出了一种名为 DModel 的分布式训练框架，该框架通过跨数据、专家及上下文并行维度的联合调度，利用无 SM 聚合与低 SM 归约散播等技术协同优化通信与计算重叠，在保持模型定义与后端优化解耦的同时，显著提升了混合并行基础模型训练的高吞吐量与硬件利用率。 |
+| SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash | https://arxiv.org/abs/2612.15728 |  | 本文提出了 SparseHBF 系统，通过引入预填充引导的选择性 KV 写入、请求感知的索引条带化以及机会性层前瞻 KV 预取这三项技术，解决了原生稀疏注意力模型在高带宽闪存上的写入阻塞、索引读取不平衡及带宽利用率低等关键挑战，从而实现了高效的 KV 管理。 |
+| Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU | https://arxiv.org/abs/2612.17137 |  | 本文提出了 HBFetch 架构，该架构利用 MoE 解码层的空闲带宽，通过 GPU 触发的数据依赖迁移机制和干扰感知调度策略，将 MoE 专家数据从高速大容量但高延迟的 HBF 动态迁移至 HBM，从而在不降低 GPU 核心带宽和延迟的前提下，使单卡 GPU 能够以 15 到 52 tokens/秒的速度推理 5.8 倍更大模型。 |
+| Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches | https://arxiv.org/abs/2612.16389 |  | Trans-KV 提出了一种无需外部校准的流式量化方法，通过块级键值对齐结合观测前缀查询来动态分配位宽，从而在保留所有全局缓存位置的同时，将密集模型的几何平均全上下文注意力输出归一化均方误差（NMSE）降低 64.8%，将稀疏 MoE 模型降低 81.2%。 |
+| FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping | https://arxiv.org/abs/2612.16414 |  | 本文提出了 FuseFlow，这是一个通用的超大内核系统，通过联合融合 GEMM、通信和归一化操作来解决张量并行推理中的通信开销问题。 |
+| HeteroLLM: Efficient Deployment Framework for Fine-grained Disaggregated LLM Inference | https://arxiv.org/abs/2612.15731 |  | 本文提出了 HeteroLLM，这是一个自动化框架，它通过引入 Memory Processing Pipeline (MPP) 编程抽象、建模与 profiling 引导的设计空间探索器以及统一运行时，将细粒度异构 LLM 推理部署的工程代码量减少了 $3.5\!\sim\!63\times$，同时实现了跨不同连接方式（PCIe、Ethernet）和多种硬件（GPU-FPGA、AWS G6E+F2、AWS Trainium）的高效动态调度。 |
